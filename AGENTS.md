@@ -28,3 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+- Listing content lives in src/data/properties.ts (static data, no backend yet) — single source for pages and map pins.
