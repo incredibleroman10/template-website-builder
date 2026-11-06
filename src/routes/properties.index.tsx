@@ -5,7 +5,7 @@ import { properties } from "@/data/properties";
 import { PropertyRow } from "@/components/site/PropertyBits";
 import { AreaMap } from "@/components/site/AreaMap";
 
-type S = { area?: string; type?: string; beds?: number; max?: number; avail?: boolean; view?: "list" | "map"; sort?: "new" | "low" | "high" };
+type S = { area?: string | undefined; type?: string | undefined; beds?: number | undefined; max?: number | undefined; avail?: boolean | undefined; view?: "list" | "map" | undefined; sort?: "new" | "low" | "high" | undefined };
 
 export const Route = createFileRoute("/properties/")({
   validateSearch: (s: Record<string, unknown>): S => ({
