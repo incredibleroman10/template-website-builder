@@ -104,7 +104,7 @@ function Listings() {
             {items.length === 0 && <p className="rounded-xl border border-border p-10 text-center text-muted-foreground">No properties match these filters yet.</p>}
           </div>
         )}
-        <div className={showMap ? "h-[75vh]" : "hidden lg:block lg:sticky lg:top-20 lg:h-[calc(100vh-6rem)]"}>
+        <div className={showMap ? "h-[75vh]" : "hidden lg:block lg:sticky lg:top-20 lg:h-[640px]"}>
           <AreaMap items={items} />
         </div>
       </div>
