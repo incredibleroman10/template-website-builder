@@ -30,7 +30,7 @@ function Index() {
   const [area, setArea] = useState("");
   const [type, setType] = useState("");
   const [beds, setBeds] = useState("");
-  const dev = developments[0];
+  const dev = developments[0]!;
   const fields = [
     { label: "Location", value: area, set: setArea, opts: [["", "Lagos"], ...["Lekki Phase 1", "Lekki Phase 2", "Ikoyi", "Victoria Island", "Ajah"].map((a) => [a, a])] },
     { label: "Property type", value: type, set: setType, opts: [["", "All types"], ["Apartment", "Apartment"], ["Flat", "Flat"], ["Duplex", "Duplex"], ["Terrace", "Terrace"]] },

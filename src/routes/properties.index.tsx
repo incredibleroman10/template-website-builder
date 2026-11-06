@@ -8,7 +8,7 @@ import { AreaMap } from "@/components/site/AreaMap";
 type S = { area?: string | undefined; type?: string | undefined; beds?: number | undefined; max?: number | undefined; avail?: boolean | undefined; view?: "list" | "map" | undefined; sort?: "new" | "low" | "high" | undefined };
 
 export const Route = createFileRoute("/properties/")({
-  validateSearch: (s: Record<string, unknown>): S => ({
+  validateSearch: (s: any): S => ({
     area: typeof s.area === "string" ? s.area : undefined,
     type: typeof s.type === "string" ? s.type : undefined,
     beds: s.beds ? Number(s.beds) : undefined,
