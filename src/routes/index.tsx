@@ -65,6 +65,11 @@ function Index() {
       </section>
 
       <div className="mx-auto max-w-[1500px] space-y-10 px-6 pt-6">
+        <section>
+          <SectionTitle title="Showroom" link={{ to: "/properties", label: "Browse all homes" }} />
+          <Showcase slides={showcaseSlides} />
+        </section>
+
         <div className="grid gap-6 md:grid-cols-3">
           {properties.slice(0, 3).map((p) => <PropertyCard key={p.id} p={p} />)}
         </div>
