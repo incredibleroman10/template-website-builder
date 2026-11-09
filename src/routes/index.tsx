@@ -3,7 +3,9 @@ import { useState } from "react";
 import { Search, MapPin, Building, CalendarDays, Home, KeyRound, Layers, ChevronRight } from "lucide-react";
 import hero from "@/assets/hero-villa.jpg";
 import { properties, developments, formatDate } from "@/data/properties";
+import { showcaseSlides } from "@/data/showcase";
 import { PropertyCard, SectionTitle } from "@/components/site/PropertyBits";
+import { Showcase } from "@/components/site/Showcase";
 
 export const Route = createFileRoute("/")({
   head: () => ({
