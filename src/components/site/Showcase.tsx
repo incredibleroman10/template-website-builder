@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import { formatNaira } from "@/data/properties";
 
 export type ShowcaseSlide = {
@@ -12,6 +12,8 @@ export type ShowcaseSlide = {
   text: string;
   propertyId?: string;
   price?: number;
+  /** Hide the text overlay when the clip already carries its own titles. */
+  caption?: boolean;
   /** How long the slide holds, in ms. Video slides fall back to this if the clip never ends. */
   duration?: number;
 };
@@ -24,6 +26,7 @@ export function Showcase({ slides, label = "Featured homes" }: { slides: Showcas
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [reduced, setReduced] = useState(false);
+  const [muted, setMuted] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const go = useCallback((n: number) => setIndex(((n % count) + count) % count), [count]);
@@ -45,6 +48,12 @@ export function Showcase({ slides, label = "Featured homes" }: { slides: Showcas
     if (paused) v.pause();
     else void v.play().catch(() => {});
   }, [paused, index]);
+
+  // Browsers only let a clip play with sound after a click, so it starts muted.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (v) v.muted = muted;
+  }, [muted, index]);
 
   useEffect(() => {
     if (paused || count < 2) return;
@@ -100,9 +109,13 @@ export function Showcase({ slides, label = "Featured homes" }: { slides: Showcas
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/55 to-transparent" />
 
             <div className="absolute inset-x-0 bottom-0 space-y-3 p-6 sm:p-10">
-              <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">{s.kicker}</p>
-              <h3 className="max-w-2xl text-3xl leading-tight sm:text-5xl">{s.title}</h3>
-              <p className="max-w-xl text-sm text-muted-foreground sm:text-base">{s.text}</p>
+              {s.caption !== false && (
+                <>
+                  <p className="text-xs font-semibold tracking-[0.2em] text-primary uppercase">{s.kicker}</p>
+                  <h3 className="max-w-2xl text-3xl leading-tight sm:text-5xl">{s.title}</h3>
+                  <p className="max-w-xl text-sm text-muted-foreground sm:text-base">{s.text}</p>
+                </>
+              )}
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 {s.propertyId ? (
                   <Link
@@ -152,6 +165,16 @@ export function Showcase({ slides, label = "Featured homes" }: { slides: Showcas
           >
             {playing ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
           </button>
+          {slides[index]?.kind === "video" && (
+            <button
+              type="button"
+              aria-label={muted ? "Turn sound on" : "Turn sound off"}
+              onClick={() => setMuted((m) => !m)}
+              className="grid h-9 w-9 place-items-center rounded-full border border-border bg-background/70 text-foreground backdrop-blur transition hover:bg-background"
+            >
+              {muted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
+            </button>
+          )}
         </div>
 
         <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2">

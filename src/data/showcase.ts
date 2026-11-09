@@ -1,3 +1,5 @@
+import heroVilla from "@/assets/hero-villa.jpg";
+import landingFilm from "@/assets/videos/ashglow-landing-slide.mp4.asset.json";
 import { properties } from "./properties";
 import type { ShowcaseSlide } from "@/components/site/Showcase";
 
@@ -21,8 +23,19 @@ const photoSlide = (id: string, imageIndex = 0): ShowcaseSlide => {
   };
 };
 
-/** Slides shown in the landing-page slideshow: one clip, then verified homes. */
+/** Slides shown in the landing-page slideshow: the brand clip first, then verified homes. */
 export const showcaseSlides: ShowcaseSlide[] = [
+  {
+    kind: "video",
+    src: landingFilm.url,
+    poster: heroVilla,
+    kicker: "Ashglow Properties",
+    title: "Find a verified home in Lagos",
+    text: "Verified listings, live development progress and trusted property services.",
+    // The clip carries its own titles, so only the button is overlaid.
+    caption: false,
+    duration: 8500,
+  },
   photoSlide("lekki-phase-1-3-bed"),
   photoSlide("ikoyi-serviced-2-bed"),
   photoSlide("ajah-4-bed-duplex"),
