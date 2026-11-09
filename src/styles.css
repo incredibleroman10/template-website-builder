@@ -120,3 +120,8 @@
 }
 
 @utility bg-hero-fade { background: var(--gradient-hero); }
+
+@keyframes showcase-bar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
