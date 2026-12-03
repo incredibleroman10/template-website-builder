@@ -46,6 +46,8 @@
   --color-link: var(--link);
   --color-success: var(--success);
   --color-success-soft: var(--success-soft);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
   --font-serif: "DM Serif Display", Georgia, serif;
   --font-sans: "Manrope", system-ui, sans-serif;
   --color-input: var(--input);
@@ -85,6 +87,8 @@
   --link: oklch(0.72 0.14 235);
   --success: oklch(0.72 0.17 150);
   --success-soft: oklch(0.32 0.06 150);
+  --whatsapp: oklch(0.76 0.19 145);
+  --whatsapp-foreground: oklch(0.99 0.01 145);
   --destructive: oklch(0.65 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.32 0.03 255);
