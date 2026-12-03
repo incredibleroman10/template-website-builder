@@ -1,15 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { CalendarDays, Lock } from "lucide-react";
+import { VIEWING_REQUEST_EVENT } from "@/lib/viewing";
 
 const input = "w-full rounded-md border border-border bg-input px-4 py-3 outline-none focus:border-primary";
 
-type Purpose = "enquiry" | "viewing";
+export type Purpose = "enquiry" | "viewing";
 
-export function ContactForm() {
-  const [purpose, setPurpose] = useState<Purpose>("enquiry");
+type ContactSearch = { purpose?: Purpose | undefined };
+
+/** Only ?purpose=viewing turns the form into a viewing request. */
+export function parseContactSearch(search: Record<string, unknown>): ContactSearch {
+  return { purpose: search["purpose"] === "viewing" ? "viewing" : undefined };
+}
+
+export function ContactForm({ initialPurpose }: { initialPurpose?: Purpose | undefined } = {}) {
+  const [purpose, setPurpose] = useState<Purpose>(initialPurpose ?? "enquiry");
   const [human, setHuman] = useState(false);
+
+  // The navbar "Request a viewing" link carries the purpose in the address, so a
+  // click while already on this page has to move the dropdown as well.
+  useEffect(() => {
+    if (initialPurpose) setPurpose(initialPurpose);
+  }, [initialPurpose]);
+
+  // A repeat click of that button from this very address is not a navigation, so
+  // the button announces the request instead.
+  useEffect(() => {
+    const open = () => setPurpose("viewing");
+    window.addEventListener(VIEWING_REQUEST_EVENT, open);
+    return () => window.removeEventListener(VIEWING_REQUEST_EVENT, open);
+  }, []);
 
   return (
     <div className="mx-auto max-w-xl px-6 py-12">
@@ -57,6 +79,11 @@ export function ContactForm() {
   );
 }
 
+function ContactPage() {
+  const search = Route.useSearch();
+  return <ContactForm initialPurpose={search.purpose} />;
+}
+
 export const Route = createFileRoute("/contact")({
   head: () => ({ meta: [
     { title: "Contact form | Ashglow Properties" },
@@ -64,5 +91,6 @@ export const Route = createFileRoute("/contact")({
     { property: "og:title", content: "Contact Ashglow Properties" },
     { property: "og:description", content: "Send an enquiry or request a viewing of a verified Lagos home." },
   ] }),
-  component: ContactForm,
+  validateSearch: parseContactSearch,
+  component: ContactPage,
 });

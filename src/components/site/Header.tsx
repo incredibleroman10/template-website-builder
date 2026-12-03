@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, Building2 } from "lucide-react";
+import { announceViewingRequest } from "@/lib/viewing";
 
 const nav = [
   { to: "/properties", label: "Properties" },
@@ -31,6 +32,8 @@ export function Header() {
         </nav>
         <Link
           to="/contact"
+          search={{ purpose: "viewing" }}
+          onClick={announceViewingRequest}
           className="ml-auto inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90"
         >
           <CalendarDays className="h-4 w-4" /> Request a viewing
