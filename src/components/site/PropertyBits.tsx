@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BedDouble, Bath, Maximize, MapPin, Check, ChevronRight } from "lucide-react";
-import { formatDate, formatNaira, type Property } from "@/data/properties";
+import { formatDate, type Property } from "@/data/properties";
 
 export function VerifiedBadge({ label = "Verified" }: { label?: string }) {
   return (
@@ -48,10 +48,7 @@ export function PropertyCard({ p }: { p: Property }) {
       <div className="space-y-3 p-5">
         <h3 className="text-2xl">{p.title}</h3>
         <Specs p={p} />
-        <div className="flex items-center justify-between border-t border-border pt-3">
-          <span className="text-xl font-bold text-primary">{formatNaira(p.price)}</span>
-          <span className="text-xs text-muted-foreground">Last updated {formatDate(p.updated)}</span>
-        </div>
+        <div className="border-t border-border pt-3 text-xs text-muted-foreground">Last updated {formatDate(p.updated)}</div>
       </div>
     </Link>
   );
@@ -66,7 +63,7 @@ export function PropertyRow({ p }: { p: Property }) {
       </div>
       <div className="flex flex-1 items-center gap-4 pr-3">
         <div className="flex-1 space-y-4">
-          <h3 className="text-2xl">{formatNaira(p.price)} · {p.area}</h3>
+          <h3 className="text-2xl">{p.title}</h3>
           <Specs p={p} />
           <div className="flex items-center justify-between border-t border-border pt-4">
             <AvailableBadge available={p.available} />

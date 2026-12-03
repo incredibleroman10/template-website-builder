@@ -18,7 +18,6 @@ const photoSlide = (id: string, imageIndex = 0): ShowcaseSlide => {
     title: p.title,
     text: firstSentence(p.description),
     propertyId: p.id,
-    price: p.price,
     duration: 6500,
   };
 };

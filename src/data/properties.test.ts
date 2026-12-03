@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { formatNaira } from "./properties";
-describe("formatNaira", () => {
-  it("formats prices in naira", () => {
-    expect(formatNaira(85000000)).toBe("₦85,000,000");
+import { properties } from "./properties";
+
+// Listings carry no asking price: Ashglow shares prices only when a visitor asks.
+describe("property listings", () => {
+  it("holds no price on any property", () => {
+    expect(properties.length).toBeGreaterThan(0);
+    for (const p of properties) {
+      expect("price" in p).toBe(false);
+    }
   });
 });

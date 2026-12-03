@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { toast } from "sonner";
 import { ChevronLeft, ChevronRight, CalendarDays, Check, ShieldCheck, BedDouble, Bath, Car, Maximize, Lock, MapPin, Sparkles } from "lucide-react";
-import { getProperty, formatNaira, formatDate } from "@/data/properties";
+import { getProperty, formatDate } from "@/data/properties";
 import { AvailableBadge, VerifiedBadge } from "@/components/site/PropertyBits";
 import { PointMap } from "@/components/site/AreaMap";
 
@@ -15,7 +15,7 @@ export const Route = createFileRoute("/properties/$id")({
   head: ({ loaderData }) => ({
     meta: loaderData
       ? [
-          { title: `${loaderData.title} — ${formatNaira(loaderData.price)} | Ashglow` },
+          { title: `${loaderData.title} | Ashglow Properties` },
           { name: "description", content: loaderData.description.slice(0, 155) },
           { property: "og:title", content: loaderData.title },
           { property: "og:description", content: loaderData.description.slice(0, 155) },
@@ -81,7 +81,6 @@ function Detail() {
 
         <aside className="h-fit space-y-5 rounded-xl border border-border bg-card p-6 lg:sticky lg:top-20">
           <h1 className="text-4xl leading-tight">{p.title}</h1>
-          <p className="text-4xl font-bold text-primary">{formatNaira(p.price)}</p>
           <div className="flex flex-wrap items-center gap-3 text-sm">
             <AvailableBadge available={p.available} />
             <span className="flex items-center gap-1 text-muted-foreground"><CalendarDays className="h-4 w-4" />Last updated {formatDate(p.updated)}</span>

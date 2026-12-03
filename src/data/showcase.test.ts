@@ -8,13 +8,12 @@ describe("landing-page slideshow", () => {
     expect(showcaseSlides.filter((s) => s.kind === "image").length).toBeGreaterThan(0);
   });
 
-  it("links every picture slide to a real listing at its listed price", () => {
+  it("links every picture slide to a real listing", () => {
     const pictureSlides = showcaseSlides.filter((s) => s.kind === "image");
     expect(pictureSlides.length).toBeGreaterThan(0);
     for (const s of pictureSlides) {
       const p = properties.find((x) => x.id === s.propertyId);
       expect(p, `slide for ${s.propertyId} has no listing`).toBeDefined();
-      expect(s.price).toBe(p?.price);
       expect(s.src).toBe(p?.images[0]);
     }
   });

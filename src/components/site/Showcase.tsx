@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
-import { formatNaira } from "@/data/properties";
 
 export type ShowcaseSlide = {
   kind: "image" | "video";
@@ -11,7 +10,6 @@ export type ShowcaseSlide = {
   title: string;
   text: string;
   propertyId?: string;
-  price?: number;
   /** Hide the text overlay when the clip already carries its own titles. */
   caption?: boolean;
   /** How long the slide holds, in ms. Video slides fall back to this if the clip never ends. */
@@ -133,7 +131,6 @@ export function Showcase({ slides, label = "Featured homes" }: { slides: Showcas
                     Browse all homes
                   </Link>
                 )}
-                {s.price != null && <span className="text-lg font-bold text-primary">{formatNaira(s.price)}</span>}
               </div>
             </div>
           </div>

@@ -11,7 +11,6 @@ export type Property = {
   title: string;
   area: string;
   type: "Apartment" | "Flat" | "Duplex" | "Terrace";
-  price: number;
   beds: number;
   baths: number;
   size: number;
@@ -32,7 +31,6 @@ export const properties: Property[] = [
     title: "3-bedroom apartment, Lekki Phase 1",
     area: "Lekki Phase 1",
     type: "Apartment",
-    price: 85_000_000,
     beds: 3, baths: 3, size: 175, parking: 2,
     updated: "2026-11-02",
     available: true,
@@ -48,7 +46,6 @@ export const properties: Property[] = [
     title: "Serviced 2-bedroom flat, Ikoyi",
     area: "Ikoyi",
     type: "Flat",
-    price: 68_000_000,
     beds: 2, baths: 2, size: 120, parking: 1,
     updated: "2026-10-31",
     available: true,
@@ -64,7 +61,6 @@ export const properties: Property[] = [
     title: "4-bedroom detached duplex, Ajah",
     area: "Ajah",
     type: "Duplex",
-    price: 420_000_000,
     beds: 4, baths: 5, size: 340, parking: 4,
     updated: "2026-10-29",
     available: true,
@@ -80,7 +76,6 @@ export const properties: Property[] = [
     title: "3-bedroom apartment, Lekki Phase 2",
     area: "Lekki Phase 2",
     type: "Apartment",
-    price: 350_000_000,
     beds: 3, baths: 3, size: 200, parking: 2,
     updated: "2026-10-27",
     available: true,
@@ -96,7 +91,6 @@ export const properties: Property[] = [
     title: "4-bedroom terrace, Victoria Island",
     area: "Victoria Island",
     type: "Terrace",
-    price: 680_000_000,
     beds: 4, baths: 4, size: 300, parking: 3,
     updated: "2026-10-20",
     available: false,
@@ -122,7 +116,6 @@ export const developments = [
   },
 ];
 
-export const formatNaira = (n: number) => "₦" + n.toLocaleString("en-NG");
 export const formatDate = (d: string) =>
   new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 export const getProperty = (id: string) => properties.find((p) => p.id === id);

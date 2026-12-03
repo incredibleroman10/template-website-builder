@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { formatNaira, type Property } from "@/data/properties";
+import { type Property } from "@/data/properties";
 
 const B = { w: 3.39, e: 3.62, s: 6.40, n: 6.49 };
 
@@ -29,11 +29,11 @@ export function AreaMap({ items }: { items: Property[] }) {
           key={p.id}
           to="/properties/$id"
           params={{ id: p.id }}
-          className="absolute -translate-x-1/2 -translate-y-full rounded-full bg-primary px-3 py-1 text-xs font-bold text-primary-foreground shadow-lg transition hover:scale-110"
+          aria-label={p.title}
+          title={p.title}
+          className="absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-background bg-primary shadow-lg transition hover:scale-125"
           style={pos(p.lat, p.lng)}
-        >
-          {formatNaira(p.price)}
-        </Link>
+        />
       ))}
     </div>
   );

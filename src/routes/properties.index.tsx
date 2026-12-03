@@ -5,24 +5,22 @@ import { properties } from "@/data/properties";
 import { PropertyRow } from "@/components/site/PropertyBits";
 import { AreaMap } from "@/components/site/AreaMap";
 
-type S = { area?: string | undefined; type?: string | undefined; beds?: number | undefined; max?: number | undefined; avail?: boolean | undefined; view?: "list" | "map" | undefined; sort?: "new" | "low" | "high" | undefined };
+type S = { area?: string | undefined; type?: string | undefined; beds?: number | undefined; avail?: boolean | undefined; view?: "list" | "map" | undefined };
 
 export const Route = createFileRoute("/properties/")({
   validateSearch: (s: any): S => ({
     area: typeof s.area === "string" ? s.area : undefined,
     type: typeof s.type === "string" ? s.type : undefined,
     beds: s.beds ? Number(s.beds) : undefined,
-    max: s.max ? Number(s.max) : undefined,
     avail: s.avail === true || s.avail === "true" ? true : undefined,
     view: s.view === "map" ? "map" : undefined,
-    sort: s.sort === "low" || s.sort === "high" ? s.sort : undefined,
   }),
   head: () => ({
     meta: [
       { title: "Verified properties for sale in Lagos | Ashglow Properties" },
-      { name: "description", content: "Filter verified Lagos listings by area, price, type and bedrooms, in a list or on the map." },
+      { name: "description", content: "Filter verified Lagos listings by area, type and bedrooms, in a list or on the map." },
       { property: "og:title", content: "Verified properties in Lagos" },
-      { property: "og:description", content: "Every listing checked by Ashglow. Browse by area, price and size." },
+      { property: "og:description", content: "Every listing checked by Ashglow. Browse by area, type and size." },
     ],
   }),
   component: Listings,
@@ -35,15 +33,14 @@ function Listings() {
   const navigate = useNavigate({ from: "/properties/" });
   const set = (patch: Partial<S>) => navigate({ search: (prev) => ({ ...prev, ...patch }) });
 
-  const items = useMemo(() => {
-    let r = properties.filter((p) =>
-      (!s.area || p.area === s.area) && (!s.type || p.type === s.type) && (!s.beds || p.beds >= s.beds) && (!s.max || p.price <= s.max) && (!s.avail || p.available));
-    if (s.sort === "low") r = [...r].sort((a, b) => a.price - b.price);
-    else if (s.sort === "high") r = [...r].sort((a, b) => b.price - a.price);
-    else r = [...r].sort((a, b) => b.updated.localeCompare(a.updated));
-    return r;
-  }, [s]);
-  const active = [s.area, s.type, s.beds, s.max, s.avail].filter(Boolean).length;
+  const items = useMemo(
+    () =>
+      properties
+        .filter((p) => (!s.area || p.area === s.area) && (!s.type || p.type === s.type) && (!s.beds || p.beds >= s.beds) && (!s.avail || p.available))
+        .sort((a, b) => b.updated.localeCompare(a.updated)),
+    [s],
+  );
+  const active = [s.area, s.type, s.beds, s.avail].filter(Boolean).length;
   const showMap = s.view === "map";
 
   return (
@@ -52,12 +49,6 @@ function Listings() {
         <select className={sel + " max-w-40"} value={s.area ?? ""} onChange={(e) => set({ area: e.target.value || undefined })}>
           <option value="">Lagos</option>
           {["Lekki Phase 1", "Lekki Phase 2", "Ikoyi", "Victoria Island", "Ajah"].map((a) => <option key={a}>{a}</option>)}
-        </select>
-        <select className={sel + " max-w-48"} value={s.max ?? ""} onChange={(e) => set({ max: e.target.value ? Number(e.target.value) : undefined })}>
-          <option value="">Price range (NGN)</option>
-          <option value="100000000">Up to ₦100m</option>
-          <option value="400000000">Up to ₦400m</option>
-          <option value="1000000000">Up to ₦1bn</option>
         </select>
         <select className={sel + " max-w-40"} value={s.type ?? ""} onChange={(e) => set({ type: e.target.value || undefined })}>
           <option value="">Type</option>
@@ -87,14 +78,6 @@ function Listings() {
             <Filter className="h-3.5 w-3.5" /> {active} filter{active > 1 ? "s" : ""} applied <X className="h-3.5 w-3.5" />
           </button>
         )}
-        <label className="ml-auto text-sm text-muted-foreground lg:mr-[38%]">
-          Sort:{" "}
-          <select className="bg-transparent font-semibold text-foreground outline-none [&>option]:bg-card" value={s.sort ?? "new"} onChange={(e) => set({ sort: e.target.value === "new" ? undefined : (e.target.value as S["sort"]) })}>
-            <option value="new">Newest updated</option>
-            <option value="low">Price: low to high</option>
-            <option value="high">Price: high to low</option>
-          </select>
-        </label>
       </div>
 
       <div className={`grid gap-6 ${showMap ? "" : "lg:grid-cols-[1.6fr_1fr]"}`}>
