@@ -5,7 +5,7 @@ export const WHATSAPP_NUMBER = "2348131039477";
 export const WHATSAPP_NUMBER_DISPLAY = "+234 813 103 9477";
 
 export const WHATSAPP_MESSAGE =
-  "Hello Ashglow Properties, I'd like to know more about one of your listings.";
+  "I would like to know more about one of your listings";
 
 export function whatsappUrl(message: string = WHATSAPP_MESSAGE): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

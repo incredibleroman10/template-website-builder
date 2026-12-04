@@ -14,8 +14,9 @@ function WhatsAppGlyph() {
 }
 
 /**
- * Floating chat bubble, shown on every page. Bottom-left on purpose: the
- * notification toasts slide in bottom-right, so the two never cover each other.
+ * Floating chat bubble, shown on every page. Bottom-right, with a green glow
+ * and a bounce on hover. The notification toasts sit top-right so the two
+ * never cover each other.
  */
 export function WhatsAppButton() {
   return (
@@ -25,7 +26,7 @@ export function WhatsAppButton() {
       rel="noopener noreferrer"
       aria-label="Chat with Ashglow Properties on WhatsApp"
       title="Chat with us on WhatsApp"
-      className="fixed bottom-4 left-4 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-lg shadow-black/40 ring-1 ring-white/15 transition-transform duration-200 hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:bottom-6 sm:left-6 sm:h-14 sm:w-14"
+      className="fixed bottom-4 right-4 z-50 inline-flex h-12 w-12 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-xl shadow-whatsapp/40 ring-1 ring-white/15 transition-shadow duration-200 hover:animate-whatsapp-bounce hover:shadow-2xl hover:shadow-whatsapp/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
     >
       <WhatsAppGlyph />
     </a>

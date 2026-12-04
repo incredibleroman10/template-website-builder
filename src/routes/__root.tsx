@@ -131,7 +131,8 @@ function RootComponent() {
       <main><Outlet /></main>
       <Footer />
       <WhatsAppButton />
-      <Toaster />
+      {/* Top-right: the WhatsApp bubble owns the bottom-right corner. */}
+      <Toaster position="top-right" />
     </QueryClientProvider>
   );
 }

@@ -18,6 +18,15 @@ describe("Floating WhatsApp button", () => {
     expect(link.getAttribute("rel")).toContain("noopener");
   });
 
+  it("opens the exact chat link the business gave", () => {
+    render(<WhatsAppButton />);
+
+    expect(screen.getByRole("link", { name: /whatsapp/i })).toHaveAttribute(
+      "href",
+      "https://wa.me/2348131039477?text=I%20would%20like%20to%20know%20more%20about%20one%20of%20your%20listings",
+    );
+  });
+
   it("keeps the number in wa.me format: digits only, 8 to 15 long", () => {
     expect(WHATSAPP_NUMBER).toMatch(/^\d{8,15}$/);
   });
