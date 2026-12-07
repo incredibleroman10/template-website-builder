@@ -1,16 +1,16 @@
-# Replace sample homes with Asbury Court
+# Replace sample homes with Ashbury Court
 
 ## What changes
-- The 5 sample homes are removed. Two real listings take their place, both at Asbury Court, Ikate Lekki:
-  - 4-bedroom duplex, Asbury Court, Ikate Lekki
-  - 2-bedroom duplex, Asbury Court, Ikate Lekki
+- The 5 sample homes are removed. Two real listings take their place, both at Ashbury Court, Ikate Lekki:
+  - 4-bedroom duplex, Ashbury Court, Ikate Lekki
+  - 2-bedroom duplex, Ashbury Court, Ikate Lekki
 - Details for each: type Duplex, 2 bathrooms, parking available, features "24hrs power supply", "24hrs internet", "Security".
 - Availability: each listing shows a "For sale & rent" label in place of the current Available / Under offer badge.
 - Photos: the 5 uploaded estate photos become each listing's gallery (same set for both, until unit-specific photos arrive).
 - Videos: the 3 uploaded walkthrough clips are added to each property page under the gallery as a "Video tour" section.
 - A short description is written from the photos (white modern terraced duplexes in a gated, paved close) — flagged for you to replace.
 - Area filter on the listings page becomes "Ikate Lekki"; map pin sits on Ikate, Lekki.
-- Landing slideshow: the photo slides switch to the two Asbury Court listings; the brand video stays first.
+- Landing slideshow: the photo slides switch to the two Ashbury Court listings; the brand video stays first.
 
 ## Missing details (placeholders until you send them)
 - Size in m² is not given: the size shown is hidden rather than invented.
