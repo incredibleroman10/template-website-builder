@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { BedDouble, Bath, Maximize, MapPin, Check, ChevronRight } from "lucide-react";
-import { formatDate, type Property } from "@/data/properties";
+import { availabilityLabel, formatDate, type Availability, type Property } from "@/data/properties";
 
 export function VerifiedBadge({ label = "Verified" }: { label?: string }) {
   return (
@@ -10,21 +10,21 @@ export function VerifiedBadge({ label = "Verified" }: { label?: string }) {
   );
 }
 
-export function AvailableBadge({ available }: { available: boolean }) {
+export function AvailableBadge({ availability }: { availability: Availability[] }) {
   return (
-    <span className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-sm ${available ? "bg-success-soft text-success" : "bg-muted text-muted-foreground"}`}>
-      <span className={`h-2 w-2 rounded-full ${available ? "bg-success" : "bg-muted-foreground"}`} />
-      {available ? "Available" : "Under offer"}
+    <span className="inline-flex items-center gap-2 rounded-full bg-success-soft px-3 py-1 text-sm text-success">
+      <span className="h-2 w-2 rounded-full bg-success" />
+      {availabilityLabel(availability)}
     </span>
   );
 }
 
 export function Specs({ p }: { p: Property }) {
   const items = [
-    { icon: MapPin, text: `${p.area}, Lagos`, cls: "text-primary" },
+    { icon: MapPin, text: `${p.area}, Lagos`, cls: "text-primary" as string | undefined },
     { icon: BedDouble, text: p.beds },
     { icon: Bath, text: p.baths },
-    { icon: Maximize, text: `${p.size} m²` },
+    ...(p.size ? [{ icon: Maximize, text: `${p.size} m²` }] : []),
   ];
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
@@ -66,7 +66,7 @@ export function PropertyRow({ p }: { p: Property }) {
           <h3 className="text-2xl">{p.title}</h3>
           <Specs p={p} />
           <div className="flex items-center justify-between border-t border-border pt-4">
-            <AvailableBadge available={p.available} />
+            <AvailableBadge availability={p.availability} />
             <span className="text-sm text-muted-foreground">Last updated {formatDate(p.updated)}</span>
           </div>
         </div>

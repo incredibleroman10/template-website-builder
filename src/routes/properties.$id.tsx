@@ -35,10 +35,11 @@ function Detail() {
   const [i, setI] = useState(0);
   const n = p.images.length;
   const feats = [
-    { icon: BedDouble, t: `${p.beds} bedrooms` }, { icon: Maximize, t: `${p.size} m²` },
-    { icon: Bath, t: `${p.baths} bathrooms` }, { icon: Sparkles, t: p.features[0] },
-    { icon: Car, t: `${p.parking} parking spaces` }, { icon: ShieldCheck, t: p.features[1] },
-    { icon: Check, t: p.features[2] }, { icon: Sparkles, t: p.features[3] },
+    { icon: BedDouble, t: `${p.beds} bedrooms` },
+    { icon: Bath, t: `${p.baths} bathrooms` },
+    ...(p.size ? [{ icon: Maximize, t: `${p.size} m²` }] : []),
+    { icon: Car, t: p.parking },
+    ...p.features.map((t, k) => ({ icon: [Sparkles, Check, ShieldCheck][k % 3]!, t })),
   ];
   return (
     <div className="mx-auto max-w-[1500px] px-6 py-6">
@@ -64,6 +65,16 @@ function Detail() {
               ))}
             </div>
           </div>
+          {p.videos.length > 0 && (
+            <section>
+              <h2 className="mb-4 text-3xl">Video tour</h2>
+              <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {p.videos.map((v, k) => (
+                  <video key={v} src={v} controls playsInline preload="metadata" poster={p.images[0]} aria-label={`Video tour ${k + 1}`} className="aspect-[9/16] max-h-[520px] w-full rounded-xl border border-border bg-black object-contain" />
+                ))}
+              </div>
+            </section>
+          )}
           <div className="grid gap-8 md:grid-cols-2">
             <div className="space-y-3 md:border-r md:border-border md:pr-8">
               <h2 className="text-3xl">About this property</h2>
@@ -82,7 +93,7 @@ function Detail() {
         <aside className="h-fit space-y-5 rounded-xl border border-border bg-card p-6 lg:sticky lg:top-20">
           <h1 className="text-4xl leading-tight">{p.title}</h1>
           <div className="flex flex-wrap items-center gap-3 text-sm">
-            <AvailableBadge available={p.available} />
+            <AvailableBadge availability={p.availability} />
             <span className="flex items-center gap-1 text-muted-foreground"><CalendarDays className="h-4 w-4" />Last updated {formatDate(p.updated)}</span>
             <span className="flex items-center gap-1 rounded-full border border-primary px-3 py-1 text-primary"><Check className="h-4 w-4" />Verified</span>
           </div>

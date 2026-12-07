@@ -9,6 +9,7 @@ const labels = [
   { t: "Lekki Phase 1", lat: 6.447, lng: 3.4723 },
   { t: "Lekki Phase 2", lat: 6.4385, lng: 3.5245 },
   { t: "Ajah", lat: 6.468, lng: 3.5852 },
+  { t: "Ikate", lat: 6.4335, lng: 3.4905 },
 ];
 const pos = (lat: number, lng: number) => ({ left: `${((lng - B.w) / (B.e - B.w)) * 100}%`, top: `${((B.n - lat) / (B.n - B.s)) * 100}%` });
 

@@ -1,18 +1,18 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { ShieldCheck, Filter, X, List, Map as MapIcon } from "lucide-react";
-import { properties } from "@/data/properties";
+import { AREAS, properties } from "@/data/properties";
 import { PropertyRow } from "@/components/site/PropertyBits";
 import { AreaMap } from "@/components/site/AreaMap";
 
-type S = { area?: string | undefined; type?: string | undefined; beds?: number | undefined; avail?: boolean | undefined; view?: "list" | "map" | undefined };
+type S = { area?: string | undefined; type?: string | undefined; beds?: number | undefined; deal?: "sale" | "rent" | undefined; view?: "list" | "map" | undefined };
 
 export const Route = createFileRoute("/properties/")({
   validateSearch: (s: any): S => ({
     area: typeof s.area === "string" ? s.area : undefined,
     type: typeof s.type === "string" ? s.type : undefined,
     beds: s.beds ? Number(s.beds) : undefined,
-    avail: s.avail === true || s.avail === "true" ? true : undefined,
+    deal: s.deal === "sale" || s.deal === "rent" ? s.deal : undefined,
     view: s.view === "map" ? "map" : undefined,
   }),
   head: () => ({
@@ -36,11 +36,11 @@ function Listings() {
   const items = useMemo(
     () =>
       properties
-        .filter((p) => (!s.area || p.area === s.area) && (!s.type || p.type === s.type) && (!s.beds || p.beds >= s.beds) && (!s.avail || p.available))
+        .filter((p) => (!s.area || p.area === s.area) && (!s.type || p.type === s.type) && (!s.beds || p.beds >= s.beds) && (!s.deal || p.availability.includes(s.deal)))
         .sort((a, b) => b.updated.localeCompare(a.updated)),
     [s],
   );
-  const active = [s.area, s.type, s.beds, s.avail].filter(Boolean).length;
+  const active = [s.area, s.type, s.beds, s.deal].filter(Boolean).length;
   const showMap = s.view === "map";
 
   return (
@@ -48,7 +48,7 @@ function Listings() {
       <div className="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-card px-6 py-4">
         <select className={sel + " max-w-40"} value={s.area ?? ""} onChange={(e) => set({ area: e.target.value || undefined })}>
           <option value="">Lagos</option>
-          {["Lekki Phase 1", "Lekki Phase 2", "Ikoyi", "Victoria Island", "Ajah"].map((a) => <option key={a}>{a}</option>)}
+          {AREAS.map((a) => <option key={a}>{a}</option>)}
         </select>
         <select className={sel + " max-w-40"} value={s.type ?? ""} onChange={(e) => set({ type: e.target.value || undefined })}>
           <option value="">Type</option>
@@ -56,14 +56,13 @@ function Listings() {
         </select>
         <select className={sel + " max-w-40"} value={s.beds ?? ""} onChange={(e) => set({ beds: e.target.value ? Number(e.target.value) : undefined })}>
           <option value="">Bedrooms</option>
-          {[2, 3, 4].map((b) => <option key={b} value={b}>{b}+</option>)}
+          {[2, 4].map((b) => <option key={b} value={b}>{b}+</option>)}
         </select>
-        <button type="button" onClick={() => set({ avail: s.avail ? undefined : true })} className="flex items-center gap-3 border-l border-border pl-6">
-          <span className={`relative h-6 w-11 rounded-full transition ${s.avail ? "bg-primary" : "bg-muted"}`}>
-            <span className={`absolute top-1 h-4 w-4 rounded-full bg-foreground transition-all ${s.avail ? "left-6" : "left-1"}`} />
-          </span>
-          Available now
-        </button>
+        <select aria-label="For sale or rent" className={sel + " max-w-40 border-l border-border pl-6"} value={s.deal ?? ""} onChange={(e) => set({ deal: (e.target.value || undefined) as S["deal"] })}>
+          <option value="">Sale or rent</option>
+          <option value="sale">For sale</option>
+          <option value="rent">For rent</option>
+        </select>
         <div className="ml-auto flex overflow-hidden rounded-md border border-border">
           <button onClick={() => set({ view: undefined })} className={`flex items-center gap-2 px-5 py-2 ${!showMap ? "bg-primary text-primary-foreground" : ""}`}><List className="h-4 w-4" />List</button>
           <button onClick={() => set({ view: "map" })} className={`flex items-center gap-2 px-5 py-2 ${showMap ? "bg-primary text-primary-foreground" : ""}`}><MapIcon className="h-4 w-4" />Map</button>

@@ -14,7 +14,7 @@ describe("landing-page slideshow", () => {
     for (const s of pictureSlides) {
       const p = properties.find((x) => x.id === s.propertyId);
       expect(p, `slide for ${s.propertyId} has no listing`).toBeDefined();
-      expect(s.src).toBe(p?.images[0]);
+      expect(p?.images).toContain(s.src);
     }
   });
 

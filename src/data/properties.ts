@@ -1,10 +1,14 @@
-import lekki from "@/assets/prop-lekki.jpg";
-import ikoyi from "@/assets/prop-ikoyi.jpg";
-import ajah from "@/assets/prop-ajah.jpg";
-import lekki2 from "@/assets/prop-lekki2.jpg";
-import bedroom from "@/assets/room-bedroom.jpg";
-import kitchen from "@/assets/room-kitchen.jpg";
 import court from "@/assets/dev-court.jpg";
+import close1 from "@/assets/asbury/asbury-close-1.jpeg.asset.json";
+import close2 from "@/assets/asbury/asbury-close-2.jpeg.asset.json";
+import photo3 from "@/assets/asbury/asbury-photo-3.jpeg.asset.json";
+import photo4 from "@/assets/asbury/asbury-photo-4.jpeg.asset.json";
+import photo5 from "@/assets/asbury/asbury-photo-5.jpeg.asset.json";
+import tour1 from "@/assets/asbury/asbury-tour-1.mp4.asset.json";
+import tour2 from "@/assets/asbury/asbury-tour-2.mp4.asset.json";
+import tour3 from "@/assets/asbury/asbury-tour-3.mp4.asset.json";
+
+export type Availability = "sale" | "rent";
 
 export type Property = {
   id: string;
@@ -13,95 +17,59 @@ export type Property = {
   type: "Apartment" | "Flat" | "Duplex" | "Terrace";
   beds: number;
   baths: number;
-  size: number;
-  parking: number;
+  /** Floor size in m²; left out until the owner confirms it. */
+  size?: number;
+  parking: string;
   updated: string;
-  available: boolean;
+  availability: Availability[];
   lat: number;
   lng: number;
   images: string[];
+  videos: string[];
   description: string;
   features: string[];
   locationNote: string;
 };
 
+export const AREAS = ["Ikate Lekki"] as const;
+
+const ashburyImages = [close1.url, close2.url, photo3.url, photo4.url, photo5.url];
+const ashburyVideos = [tour1.url, tour2.url, tour3.url];
+const ashburyShared = {
+  area: "Ikate Lekki",
+  type: "Duplex" as const,
+  baths: 2,
+  parking: "Parking available",
+  updated: "2026-12-07",
+  availability: ["sale", "rent"] as Availability[],
+  lat: 6.4335, lng: 3.4905,
+  images: ashburyImages,
+  videos: ashburyVideos,
+  features: ["24hrs power supply", "24hrs internet", "Security"],
+  locationNote: "Gated, paved close in Ikate, Lekki, with quick access to the Lekki–Epe Expressway.",
+};
+
 export const properties: Property[] = [
   {
-    id: "lekki-phase-1-3-bed",
-    title: "3-bedroom apartment, Lekki Phase 1",
-    area: "Lekki Phase 1",
-    type: "Apartment",
-    beds: 3, baths: 3, size: 175, parking: 2,
-    updated: "2026-11-02",
-    available: true,
-    lat: 6.4474, lng: 3.4723,
-    images: [lekki, kitchen, bedroom, lekki2, ikoyi],
+    ...ashburyShared,
+    id: "ashbury-court-4-bed-duplex",
+    title: "4-bedroom duplex, Ashbury Court, Ikate Lekki",
+    beds: 4,
     description:
-      "A well-finished 3-bedroom apartment in Lekki Phase 1, offering a bright living area, fitted kitchen, and a private balcony. Enjoy a secure, serviced building in a prime Lekki location, close to shops, restaurants, and major routes.",
-    features: ["Private balcony", "24/7 security", "Serviced building", "Backup power"],
-    locationNote: "Prime Lekki location with easy access to Admiralty Way, Freedom Way, and the Lekki–Epe Expressway.",
+      "A modern 4-bedroom duplex in Ashbury Court, a gated close of white terraced homes in Ikate, Lekki. Enjoy 24-hour power and internet, round-the-clock security and parking on a quiet paved street.",
   },
   {
-    id: "ikoyi-serviced-2-bed",
-    title: "Serviced 2-bedroom flat, Ikoyi",
-    area: "Ikoyi",
-    type: "Flat",
-    beds: 2, baths: 2, size: 120, parking: 1,
-    updated: "2026-10-31",
-    available: true,
-    lat: 6.4541, lng: 3.4339,
-    images: [ikoyi, kitchen, bedroom, lekki],
+    ...ashburyShared,
+    id: "ashbury-court-2-bed-duplex",
+    title: "2-bedroom duplex, Ashbury Court, Ikate Lekki",
+    beds: 2,
     description:
-      "A calm, fully serviced 2-bedroom flat surrounded by mature greenery in Ikoyi. Open-plan living and dining, large windows and a quiet, well-managed estate.",
-    features: ["Fully serviced", "24/7 security", "Swimming pool", "Backup power"],
-    locationNote: "Quiet residential street in Ikoyi, minutes from Falomo and Victoria Island.",
-  },
-  {
-    id: "ajah-4-bed-duplex",
-    title: "4-bedroom detached duplex, Ajah",
-    area: "Ajah",
-    type: "Duplex",
-    beds: 4, baths: 5, size: 340, parking: 4,
-    updated: "2026-10-29",
-    available: true,
-    lat: 6.4683, lng: 3.5852,
-    images: [ajah, kitchen, bedroom, lekki],
-    description:
-      "A striking contemporary 4-bedroom detached duplex in a gated Ajah estate, with a glass balcony, generous living spaces and a secure compound.",
-    features: ["Gated estate", "Boys' quarters", "24/7 security", "Backup power"],
-    locationNote: "Gated estate off the Lekki–Epe Expressway with quick access to Ajah and Sangotedo.",
-  },
-  {
-    id: "lekki-phase-2-3-bed",
-    title: "3-bedroom apartment, Lekki Phase 2",
-    area: "Lekki Phase 2",
-    type: "Apartment",
-    beds: 3, baths: 3, size: 200, parking: 2,
-    updated: "2026-10-27",
-    available: true,
-    lat: 6.4385, lng: 3.5245,
-    images: [lekki2, lekki, kitchen, bedroom],
-    description:
-      "A spacious 3-bedroom apartment in a new, low-density block in Lekki Phase 2, with balconies on every level and landscaped grounds.",
-    features: ["Private balcony", "Elevator", "24/7 security", "Backup power"],
-    locationNote: "New residential corridor in Lekki Phase 2, close to schools and shopping.",
-  },
-  {
-    id: "victoria-island-4-bed",
-    title: "4-bedroom terrace, Victoria Island",
-    area: "Victoria Island",
-    type: "Terrace",
-    beds: 4, baths: 4, size: 300, parking: 3,
-    updated: "2026-10-20",
-    available: false,
-    lat: 6.4281, lng: 3.4219,
-    images: [lekki, bedroom, kitchen, ikoyi],
-    description:
-      "A premium 4-bedroom terrace in the heart of Victoria Island, finished to a high standard with a rooftop terrace and private parking.",
-    features: ["Rooftop terrace", "Smart home", "24/7 security", "Backup power"],
-    locationNote: "Central Victoria Island, walking distance to offices, restaurants and the waterfront.",
+      "A modern 2-bedroom duplex in Ashbury Court, a gated close of white terraced homes in Ikate, Lekki. Enjoy 24-hour power and internet, round-the-clock security and parking on a quiet paved street.",
   },
 ];
+
+export const availabilityLabel = (a: Availability[]) =>
+  a.includes("sale") && a.includes("rent") ? "For sale & rent" : a.includes("sale") ? "For sale" : "For rent";
 
 export const developments = [
   {

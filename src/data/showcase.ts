@@ -35,8 +35,6 @@ export const showcaseSlides: ShowcaseSlide[] = [
     caption: false,
     duration: 8500,
   },
-  photoSlide("lekki-phase-1-3-bed"),
-  photoSlide("ikoyi-serviced-2-bed"),
-  photoSlide("ajah-4-bed-duplex"),
-  photoSlide("victoria-island-4-bed"),
+  photoSlide("ashbury-court-4-bed-duplex"),
+  photoSlide("ashbury-court-2-bed-duplex", 1),
 ];

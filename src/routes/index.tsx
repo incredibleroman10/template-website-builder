@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search, MapPin, Building, CalendarDays, Home, KeyRound, Layers, ChevronRight } from "lucide-react";
 import hero from "@/assets/hero-villa.jpg";
-import { properties, developments, formatDate } from "@/data/properties";
+import { AREAS, properties, developments, formatDate } from "@/data/properties";
 import { showcaseSlides } from "@/data/showcase";
 import { PropertyCard, SectionTitle } from "@/components/site/PropertyBits";
 import { Showcase } from "@/components/site/Showcase";
@@ -11,7 +11,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Ashglow Properties — Find a verified home in Lagos" },
-      { name: "description", content: "Browse verified apartments, flats and duplexes across Lekki, Ikoyi, Ajah and Victoria Island." },
+      { name: "description", content: "Browse verified apartments, flats and duplexes in Ikate Lekki, Lagos." },
       { property: "og:title", content: "Find a verified home in Lagos | Ashglow Properties" },
       { property: "og:description", content: "Verified listings, live development progress and trusted property services in Lagos." },
     ],
@@ -34,7 +34,7 @@ function Index() {
   const [beds, setBeds] = useState("");
   const dev = developments[0]!;
   const fields = [
-    { label: "Location", value: area, set: setArea, opts: [["", "Lagos"], ...["Lekki Phase 1", "Lekki Phase 2", "Ikoyi", "Victoria Island", "Ajah"].map((a) => [a, a])] },
+    { label: "Location", value: area, set: setArea, opts: [["", "Lagos"], ...AREAS.map((a) => [a, a])] },
     { label: "Property type", value: type, set: setType, opts: [["", "All types"], ["Apartment", "Apartment"], ["Flat", "Flat"], ["Duplex", "Duplex"], ["Terrace", "Terrace"]] },
     { label: "Bedrooms", value: beds, set: setBeds, opts: [["", "Any"], ["2", "2+"], ["3", "3+"], ["4", "4+"]] },
   ];

@@ -9,4 +9,8 @@ describe("property listings", () => {
       expect("price" in p).toBe(false);
     }
   });
+
+  it("gives every listing at least one photo", () => {
+    for (const p of properties) expect(p.images.length).toBeGreaterThan(0);
+  });
 });
